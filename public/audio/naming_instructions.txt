@@ -1,0 +1,23 @@
+# Soundtrack Naming Instructions
+
+To have your soundtracks automatically show up in the player, please follow these guidelines:
+
+1. Place all your soundtrack files (.mp3) in this folder (`rebuilt/public/audio/`).
+2. Name your files using the following format:
+   `[Number] - [Track Title].mp3`
+   
+   Example:
+   `1 - Opening Theme.mp3`
+   `2 - Battle Scene.mp3`
+   `3 - Final Credits.mp3`
+
+3. The system uses a JSON file (`tracks.json`) to know which files to play. 
+   I have provided a script that you can run to automatically update the track list based on the files you've added.
+
+### How to update the track list:
+1. Open your terminal/command prompt.
+2. Navigate to the project folder.
+3. Run the following command:
+   `node update-tracks.cjs`
+
+This will scan this folder and update the website's playlist automatically!

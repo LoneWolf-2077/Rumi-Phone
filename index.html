@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumi's Phone</title>
+    <link rel="icon" type="image/png" href="./public/Img/Artboard%201.png">
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="phone-wrapper">
+        <div id="phone-shell">
+            <div id="phone-screen">
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-left">
+                        <span id="status-time" class="status-time">12:00</span>
+                    </div>
+                    <div class="status-right">
+                        <div class="signal-strength">
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar"></div>
+                            <div class="bar dimmed"></div>
+                        </div>
+                        <div class="battery">
+                            <div class="battery-level"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home Screen (Grid of Apps) -->
+                <div id="home-screen" class="screen active">
+                    <div class="app-grid">
+                        <div class="app-icon" data-app="music">
+                            <div class="icon-box music-icon">
+                                <img src="./public/Img/icons/Music.png" alt="Music">
+                            </div>
+                            <span class="app-name">Music</span>
+                        </div>
+                        <div class="app-icon" data-app="rebuilt">
+                            <div class="icon-box rebuilt-icon">
+                                <img src="./public/Img/icons/Shortcuts.png" alt="The Art of KPDH">
+                            </div>
+                            <span class="app-name">The Art of KPDH</span>
+                        </div>
+                        <div class="app-icon" data-app="chat">
+                            <div class="icon-box chat-icon">
+                                <img src="./public/Img/icons/WhatsApp.png" alt="Chat">
+                            </div>
+                            <span class="app-name">Chat</span>
+                        </div>
+                        <div class="app-icon" data-app="camera">
+                            <div class="icon-box camera-icon">
+                                <img src="./public/Img/icons/Camera.png" alt="Camera">
+                            </div>
+                            <span class="app-name">Camera</span>
+                        </div>
+
+                        <div class="app-icon" data-app="discord">
+                            <div class="icon-box discord-icon">
+                                <img src="./public/Img/icons/Discord.png" alt="Discord">
+                            </div>
+                            <span class="app-name">Discord</span>
+                        </div>
+
+
+                        <div class="app-icon" data-app="maps">
+                            <div class="icon-box maps-icon">
+                                <img src="./public/Img/icons/Compass.png" alt="Maps">
+                            </div>
+                            <span class="app-name">Maps</span>
+                        </div>
+
+                        <div class="app-icon" data-app="wiki">
+                            <div class="icon-box wiki-icon">
+                                <img src="./public/Img/icons/Books.png" alt="KPDH Wiki">
+                            </div>
+                            <span class="app-name">KPDH Wiki</span>
+                        </div>
+
+                        <div class="app-icon" data-app="gallery">
+                            <div class="icon-box gallery-icon">
+                                <img src="./public/Img/icons/Photos.png" alt="Gallery">
+                            </div>
+                            <span class="app-name">Gallery</span>
+                        </div>
+
+                        <div class="app-icon" data-app="youtube">
+                            <div class="icon-box youtube-icon">
+                                <img src="./public/Img/icons/YouTube.png" alt="YouTube">
+                            </div>
+                            <span class="app-name">YouTube</span>
+                        </div>
+
+                        <div class="app-icon" data-app="contacts">
+                            <div class="icon-box contacts-icon">
+                                <img src="./public/Img/icons/Contacts.png" alt="Contacts">
+                            </div>
+                            <span class="app-name">Contacts</span>
+                        </div>
+
+                        <div class="app-icon" data-app="google">
+                            <div class="icon-box google-icon">
+                                <img src="./public/Img/icons/Google.png" alt="Google">
+                            </div>
+                            <span class="app-name">Google</span>
+                        </div>
+
+                        <div class="app-icon" data-app="settings">
+                            <div class="icon-box settings-icon">
+                                <img src="./public/Img/icons/Settings.png" alt="Settings">
+                            </div>
+                            <span class="app-name">Settings</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Music Player App -->
+                <div id="music-app" class="screen">
+                    <div class="app-header">
+                        <button class="back-btn">←</button>
+                        <span class="header-title">Music Player</span>
+                    </div>
+                    <div class="player-content">
+                        <div class="album-art">
+                            <div class="art-placeholder">🎵</div>
+                        </div>
+                        <div class="track-info">
+                            <h2 class="track-title">Select a track</h2>
+                            <p class="track-artist">KPop Demon Hunters</p>
+                        </div>
+
+                        <div class="progress-container">
+                            <span class="curr-time">0:00</span>
+                            <input type="range" id="progress-bar" min="0" max="100" value="0">
+                            <span class="total-time">0:00</span>
+                        </div>
+
+                        <div class="player-controls">
+                            <button class="ctrl-btn prev">⏮</button>
+                            <button class="ctrl-btn play-pause">▶</button>
+                            <button class="ctrl-btn next">⏭</button>
+                        </div>
+
+                        <div class="volume-container">
+                            <span class="volume-icon">🔊</span>
+                            <input type="range" id="volume-slider" min="0" max="100" value="80">
+                        </div>
+
+                        <div class="playlist">
+                            <ul id="track-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- YouTube App -->
+                <div id="youtube-app" class="screen">
+                    <div class="app-header">
+                        <button class="back-btn">←</button>
+                        <span class="header-title">YouTube</span>
+                    </div>
+                    <div class="app-content">
+                        <iframe id="youtube-frame" src="" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                        <div class="video-list-container">
+                            <ul id="youtube-video-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wiki App -->
+                <div id="wiki-app" class="screen">
+                    <div class="app-header">
+                        <button class="back-btn">←</button>
+                        <span class="header-title">KPDH Wiki</span>
+                        <button id="wiki-expand-btn" class="header-action-btn" title="Open in browser">↗</button>
+                    </div>
+                    <div class="app-content">
+                        <iframe id="wiki-frame" src="" frameborder="0"></iframe>
+                    </div>
+                </div>
+
+                <!-- Google App -->
+                <div id="google-app" class="screen">
+                    <div class="app-header">
+                        <button class="back-btn">←</button>
+                        <span class="header-title">Google Search</span>
+                        <button id="google-expand-btn" class="header-action-btn" title="Open in browser">↗</button>
+                    </div>
+                    <div class="app-content">
+                        <iframe id="google-frame" src="" frameborder="0"></iframe>
+                    </div>
+                </div>
+
+                <!-- Contacts App -->
+                <div id="contacts-app" class="screen">
+                    <div class="app-header">
+                        <button class="back-btn">←</button>
+                        <span class="header-title">Contacts</span>
+                    </div>
+                    <div class="app-content">
+                        <ul class="contact-list">
+                            <li class="contact-item">
+                                <div class="contact-avatar">B</div>
+                                <span class="contact-name">Bobby</span>
+                            </li>
+                            <li class="contact-item">
+                                <div class="contact-avatar">M</div>
+                                <span class="contact-name">Mira</span>
+                            </li>
+                            <li class="contact-item">
+                                <div class="contact-avatar">Z</div>
+                                <span class="contact-name">Zoey</span>
+                            </li>
+                            <li class="contact-item">
+                                <div class="contact-avatar">C</div>
+                                <span class="contact-name">Celine</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Home Indicator -->
+                <div id="home-indicator"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
